@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-19
+
+- **Added: Download og-image.png.** A new button under the preview generates
+  a 1200×630 Open Graph PNG from the current favicon, using the same
+  composition algorithm as the CLI (full-bleed background with the favicon's
+  fill, glyph scaled to the image height and centred). Rasterisation happens
+  in-browser via `<canvas>` — still zero dependencies.
+- **Open Graph composition extracted to `docs/lib/og-image.js`**
+  (`window.faviconOgImageLib`: `readFavicon`, `compose`,
+  `renderOgImagePng`) — the old standalone `og-image.mjs` CLI was removed;
+  the app button is now the single consumer.
+
 ## 2026-10-10
 
 - **Added: load favicons back into the creator.** A new **Load favicon.svg**

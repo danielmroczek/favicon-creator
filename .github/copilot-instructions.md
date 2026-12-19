@@ -11,6 +11,7 @@ Browser-based SVG favicon generator built with **Alpine.js** and vanilla JavaScr
 - **`docs/styles.css`**: Custom styles extending Pico CSS base
 - **`docs/lib/path-lib.js`**: Pure path helpers — shape→path conversion, transform parsing, matrix baking (via svgpath)
 - **`docs/lib/favicon.js`**: Canonical favicon string builder (`buildFaviconSvg`) — the single seam used by BOTH preview and download
+- **`docs/lib/og-image.js`**: Open Graph image composition (`readFavicon`, `compose`, `renderOgImagePng`) — powers the app's **Download og-image.png** button
 
 ### Key Design Patterns
 
@@ -101,6 +102,7 @@ Browser-based SVG favicon generator built with **Alpine.js** and vanilla JavaScr
 - Use template literals with proper XML namespacing
 - Always include `xmlns="http://www.w3.org/2000/svg"` for embedded SVGs
 - NEVER emit `transform` attributes — all placement/rotation/scale is baked into path coordinates via `lib/` (canonical format rule 6)
+- Exception: the intermediate Open Graph SVG composed in `docs/lib/og-image.js` is only rasterised (never saved), so it may use a transform group
 
 ### State Management
 - Current icon state: `currentIcon` (string, family-prefixed id `lucide:*` / `tabler:*`)

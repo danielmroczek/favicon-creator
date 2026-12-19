@@ -47,8 +47,10 @@ Visit the [live demo](https://danielmroczek.github.io/favicon-creator/) to try i
   click it again to release.
 3. **Adjust Positioning**: The icon starts centered. Use **Icon Size** to scale it
   symmetrically around the canvas center and **X/Y Offset** to shift it (0 = center).
-4. **Download**: Click the download button to get your favicon file
-   (`favicon.svg`)
+4. **Download**: Click **Download favicon.svg** to get your favicon file, or
+  **Download og-image.png** to get a 1200×630 Open Graph image built from the
+  same favicon (full-bleed background, glyph scaled to the image height and
+  centred)
 5. **Load a favicon back**: Click **Load favicon.svg** next to Download (or
    drop an SVG file onto the preview) to restore a previously generated
    favicon: all sliders, colors and the original icon are read from the

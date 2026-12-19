@@ -87,3 +87,14 @@ bare name is recorded — the outline thickness comes from the Stroke Width
 slider at render time, from the real stroke (Tabler markup is stroke-based
 in a 24×24 viewBox, so no weight variants or normalization are involved).
 _Avoid_: Icon library, icon source, icon set
+
+### Open Graph Image
+A 1200×630 landscape PNG derived from the current favicon by
+`docs/lib/og-image.js` (`readFavicon` + `compose`): the square favicon is
+scaled uniformly to the image height, its background shape is replaced by a
+full-bleed rectangle (same fill, square corners) and the glyph is centred
+horizontally. The app downloads it via **Download og-image.png**, rasterising
+the composed SVG in-browser through `<canvas>`. The composed SVG is an
+intermediate rasterisation source only (never saved), so unlike canonical
+favicons it may carry a `transform` group.
+_Avoid_: Social card, share image, preview image
