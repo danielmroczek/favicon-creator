@@ -372,6 +372,14 @@ body {
     text-align: center;
     padding-top: 1.5rem;
     border-top: 1px solid var(--pico-border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+}
+
+.download-section .download-button {
+    margin: 0;
 }
 
 .download-button {
@@ -404,4 +412,23 @@ body {
 .load-button:hover {
     background: rgba(59, 130, 246, 0.08);
     box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+}
+
+/* OG image button: quiet sibling of Download favicon.svg. */
+.og-button {
+    background: none;
+    border: 1px solid var(--pico-border-color);
+    color: var(--pico-color);
+}
+
+.og-button:hover:not(:disabled) {
+    background: rgba(59, 130, 246, 0.08);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+}
+
+.og-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
 }

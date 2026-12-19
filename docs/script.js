@@ -82,6 +82,7 @@ function faviconCreator() {
         lastTablerSubpaths: null,   // keep-last-rendered while the collection loads (no preview flicker)
         activeTarget: null,   // null = mouse mode (default): the mouse button picks the target (left=Start, right=End, middle=Icon); click a target row to pin writes to it alone
         swatchGrid: [],       // built once in init() — see allLucideIcons pattern
+        ogImageBusy: false,   // Download og-image.png is rasterising
 
         /**
          * Material-pattern color palette seam — see CONTEXT.md ("Color
@@ -585,6 +586,32 @@ function faviconCreator() {
             const svg = this.previewSvg;
             if (!svg) return;
             this.downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'favicon.svg');
+        },
+
+        /**
+         * Download a 1200x630 Open Graph PNG of the current favicon. The
+         * composition algorithm lives in docs/lib/og-image.js (full-bleed
+         * background, glyph scaled to image height and centred) and is
+         * rasterised in-browser via <canvas>.
+         */
+        async downloadOgImage() {
+            if (this.ogImageBusy) return;
+            const lib = window.faviconOgImageLib;
+            if (!lib) {
+                console.warn('faviconOgImageLib not loaded — check lib/*.js script tags');
+                return;
+            }
+            const svg = this.previewSvg;
+            if (!svg) return;
+            this.ogImageBusy = true;
+            try {
+                const blob = await lib.renderOgImagePng(svg);
+                this.downloadBlob(blob, 'og-image.png');
+            } catch (error) {
+                console.warn('Failed to generate og-image.png:', error);
+            } finally {
+                this.ogImageBusy = false;
+            }
         },
 
         downloadBlob(blob, filename) {
